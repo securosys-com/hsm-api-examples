@@ -4,7 +4,8 @@ stages:
 mirror:
   stage: mirror
   tags:
-    - PortalApi
+    - Linux
+    - Internet
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
   script:
@@ -12,7 +13,7 @@ mirror:
     - git clone --branch main --single-branch git@github.com:securosys-com/hsm-api-examples.git "${GITHUB_SYNC_DIR}"
     - find "${GITHUB_SYNC_DIR}" -mindepth 1 -maxdepth 1 ! -name .git ! -name .github -exec rm -rf -- {} +
     - git -C "${CI_PROJECT_DIR}" archive "${CI_COMMIT_SHA}" | tar -C "${GITHUB_SYNC_DIR}" -xf -
-    - rm -rf -- "${GITHUB_SYNC_DIR}/.meta"
+    - rm -rf -- "${GITHUB_SYNC_DIR}/.securosys.yml"
     - git -C "${GITHUB_SYNC_DIR}" add -A
     - git -C "${GITHUB_SYNC_DIR}" diff --cached --quiet || git -C "${GITHUB_SYNC_DIR}" commit -m "${CI_COMMIT_TITLE}"
     - git -C "${GITHUB_SYNC_DIR}" push origin HEAD:main
